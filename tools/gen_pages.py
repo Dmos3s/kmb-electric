@@ -19,13 +19,31 @@ TEL = "tel:+17199635191"
 SMS = "sms:+17199635191"
 SITE = "https://kmbelectric.com"
 
+# ---------------------------------------------------------------- towns and hiring
+
+# Towns KMB serves (BUSINESS-FACTS.md). Each gets a page at /electrician-<slug>.
+TOWNS = [
+    ("monument-co", "Monument"), ("black-forest-co", "Black Forest"), ("falcon-co", "Falcon"),
+    ("peyton-co", "Peyton"), ("fountain-co", "Fountain"), ("security-widefield-co", "Security-Widefield"),
+    ("manitou-springs-co", "Manitou Springs"), ("woodland-park-co", "Woodland Park"), ("calhan-co", "Calhan"),
+]
+TOWN_CHIPS = "".join(f'<a href="/electrician-{slug}">{name}</a>' for slug, name in TOWNS)
+
+# Job openings live in tools/hiring.json. An empty "roles" list means no careers page and no link.
+# Change the file, then run:  python3 tools/hiring.py
+try:
+    HIRING = json.load(open(os.path.join(ROOT, "tools", "hiring.json")))
+except Exception:
+    HIRING = {"roles": []}
+CAREERS_LI = '\n          <li><a href="/careers">Careers</a></li>' if HIRING.get("roles") else ""
+
 # ---------------------------------------------------------------- shared chrome
 
 HEAD_LINKS = """<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=5">
 <meta name="theme-color" content="#0B1220">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-180.png">"""
@@ -107,7 +125,7 @@ FOOTER = f"""<footer class="footer">
         <h4>Company</h4>
         <ul>
           <li><a href="/">Home</a></li>
-          <li><a href="/projects">Projects</a></li>
+          <li><a href="/projects">Projects</a></li>{CAREERS_LI}
           <li><a href="/#why">About KMB</a></li>
           <li><a href="/#faq">FAQ</a></li>
           <li><a href="/#reviews">Reviews</a></li>
@@ -115,6 +133,7 @@ FOOTER = f"""<footer class="footer">
         </ul>
       </div>
     </div>
+    <div class="f-areas"><span>Service area</span><a href="/">Colorado Springs</a>{TOWN_CHIPS}</div>
   </div>
   <div class="footer-bottom">
     <div class="container">&copy; <span id="year">2026</span> KMB Electric LLC. All rights reserved. &#183; Licensed &amp; Insured &#183; Colorado Electrical Contractor #102799 &#183; Veteran Owned &amp; Operated</div>
@@ -192,7 +211,7 @@ def contact_section(preselect, heading, hint):
         <div class="areas">
           <div class="lbl">Also serving</div>
           <div class="chips">
-            <span>Monument</span><span>Black Forest</span><span>Falcon</span><span>Peyton</span><span>Fountain</span><span>Security-Widefield</span><span>Manitou Springs</span><span>Woodland Park</span><span>Calhan</span>
+            {TOWN_CHIPS}
           </div>
         </div>
       </div>
@@ -468,6 +487,278 @@ SERVICES = {
  },
 }
 
+# ---------------------------------------------------------------- search tuning (2026-12-02)
+# Search Console showed these pages on page 2 to 4 of Google for the phrases people actually type
+# ("generator installation colorado springs co", "ev charger installation colorado springs"), while
+# the H1 was a slogan. The H1 and title now carry the phrase; the slogan is the small line above it.
+ALL_TOWNS = ", ".join(n for _, n in TOWNS[:-1]) + " and " + TOWNS[-1][1]
+SEARCH = {
+ "ev-chargers": {
+  "title": "EV Charger Installation in Colorado Springs, CO | KMB Electric",
+  "h1_kw": 'EV Charger Installation in <span class="accent">Colorado Springs</span>',
+  "tagline": "Charge at home. Wake up full.",
+  "area_h2": "EV charger installation near you",
+  "area_noun": "home EV charger installs",
+  "faqs": [
+   ("What affects the cost of an EV charger installation?", "Mostly three things: how far the charger is from your panel, whether the panel has room and capacity for the new circuit, and whether the run goes through finished walls or outside in conduit. We look at all three and give you a written price before any work starts. Estimates are free."),
+   ("Do you install EV chargers outside Colorado Springs?", f"Yes. We install home EV chargers in {ALL_TOWNS}, as well as Colorado Springs."),
+  ],
+ },
+ "panel-upgrades": {
+  "title": "Electrical Panel Upgrades in Colorado Springs, CO | 200 Amp Service | KMB Electric",
+  "h1_kw": 'Electrical Panel Upgrades in <span class="accent">Colorado Springs</span>',
+  "tagline": "More power. Safer panel.",
+  "area_h2": "Panel and service upgrades near you",
+  "area_noun": "panel and service upgrades",
+  "faqs": [
+   ("What affects the cost of a panel upgrade?", "The size of the new service, whether the meter and the service entrance have to be replaced along with the panel, how much existing wiring has to be corrected at the panel, and what the utility requires at your address. We check all of it and give you a written price before any work starts. Estimates are free."),
+   ("Do you upgrade panels outside Colorado Springs?", f"Yes. We upgrade panels and services in {ALL_TOWNS}, as well as Colorado Springs."),
+  ],
+ },
+ "hot-tubs": {
+  "title": "Hot Tub Wiring in Colorado Springs, CO | Spa Electrical Hookup | KMB Electric",
+  "h1_kw": 'Hot Tub Wiring in <span class="accent">Colorado Springs</span>',
+  "tagline": "Spa day starts with safe power.",
+  "area_h2": "Hot tub and spa wiring near you",
+  "area_noun": "hot tub and spa hookups",
+  "faqs": [
+   ("What affects the cost of hot tub wiring?", "The distance from your panel to the tub sets the trench length and the wire size, and that is the biggest factor. After that it is whether the panel has capacity for the circuit and whether the route crosses concrete or finished landscaping. We give you a written price before any work starts. Estimates are free."),
+   ("Do you wire hot tubs outside Colorado Springs?", f"Yes. We wire hot tubs and spas in {ALL_TOWNS}, as well as Colorado Springs."),
+  ],
+ },
+ "generators": {
+  "title": "Standby Generator Installation in Colorado Springs, CO | KMB Electric",
+  "h1_kw": 'Generator Installation in <span class="accent">Colorado Springs</span>',
+  "tagline": "When the grid goes down, your house does not.",
+  "area_h2": "Generator installation near you",
+  "area_noun": "standby generator and transfer switch installs",
+  "faqs": [
+   ("What affects the cost of a standby generator installation?", "The size of the generator, whether the transfer switch covers the whole home or only essential circuits, and how far the generator sits from your panel and your gas supply. The gas line is quoted separately by the gas fitter. We give you a written price for the electrical side before any work starts. Estimates are free."),
+   ("Do you install generators outside Colorado Springs?", f"Yes. We install standby generators and transfer switches in {ALL_TOWNS}, as well as Colorado Springs. Rural properties on wells are some of the most common installs."),
+  ],
+ },
+}
+for _k, _v in SEARCH.items():
+    _faqs = _v.pop("faqs")
+    SERVICES[_k].update(_v)
+    SERVICES[_k]["faqs"] = SERVICES[_k]["faqs"] + _faqs
+
+# ---------------------------------------------------------------- town pages
+# Facts only. "Permitted work on record" comes from the permit cities in BUSINESS-FACTS.md.
+# Utility lines are limited to what the utility itself lists; everything else stays general.
+MVEA = "Much of the {0} area is served by Mountain View Electric Association. When a job involves the service or the meter, we coordinate with whichever utility serves your address."
+UTIL = "When a job involves the service or the meter, we coordinate with the utility that serves your address."
+TOWN_COPY = {
+ "monument-co": {
+  "where": "Monument sits along I-25 north of Colorado Springs in the Tri-Lakes area, next to Palmer Lake and Woodmoor.",
+  "work": "Many homes here are newer builds on good sized lots, so the calls we get are for EV charger circuits, hot tub hookups, finished basements, and power for detached garages and shops. KMB has permitted electrical work on record in Monument.",
+  "note": MVEA.format("Monument"),
+ },
+ "black-forest-co": {
+  "where": "Black Forest is the ponderosa pine country northeast of Colorado Springs, where most homes sit on acreage.",
+  "work": "Acreage means long runs from the meter, wells, detached shops and barns. Standby generators with automatic transfer switches are a common request here, because when the power goes out on a well, the water goes with it. We also add sub panels, shop circuits and service upgrades.",
+  "note": MVEA.format("Black Forest"),
+ },
+ "falcon-co": {
+  "where": "Falcon is east of Colorado Springs along Highway 24, a mix of newer neighborhoods such as Meridian Ranch and Woodmen Hills and homes on acreage.",
+  "work": "In the neighborhoods we install EV chargers, wire hot tubs and finish basements. On the acreage side it is shops, sub panels and standby generators. Either way the work is permitted and inspected.",
+  "note": MVEA.format("Falcon"),
+ },
+ "peyton-co": {
+  "where": "Peyton is east of Falcon along Highway 24, with ranch and horse properties on larger parcels.",
+  "work": "Most of our Peyton work is power for the things a rural property runs on: shops, barns, well and outbuilding circuits, sub panels, and generators with transfer switches so the well and the heat stay on in an outage.",
+  "note": MVEA.format("Peyton"),
+ },
+ "fountain-co": {
+  "where": "Fountain is south of Colorado Springs along I-25, right next to Fort Carson.",
+  "work": "A lot of families here are military, and KMB is veteran owned, so ask about the military discount for active duty, Guard, Reserve and veterans. Common jobs are panel upgrades, EV chargers, hot tub wiring, air conditioning circuits and basement finishes.",
+  "note": UTIL,
+ },
+ "security-widefield-co": {
+  "where": "Security-Widefield sits between Colorado Springs and Fountain, close to Fort Carson.",
+  "work": "Many of the neighborhoods here are well established, and older panels are the most common call: breakers that trip, no room for another circuit, or a panel that is past its service life. We replace panels, upgrade services, and add the circuits that air conditioning, newer appliances and EV chargers need. KMB is veteran owned and offers a military discount.",
+  "note": UTIL,
+ },
+ "manitou-springs-co": {
+  "where": "Manitou Springs is the historic town at the foot of Pikes Peak, just west of Colorado Springs.",
+  "work": "Older homes on hillside lots are the norm here. That often means an outdated panel, two prong outlets and wiring that was never meant for today's loads. We upgrade services, replace panels, add grounded circuits and wire remodels the right way, with permits and inspections.",
+  "note": UTIL,
+ },
+ "woodland-park-co": {
+  "where": "Woodland Park is up Ute Pass on Highway 24 in Teller County, at more than 8,000 feet.",
+  "work": "Mountain homes and cabins have their own needs: standby generators and transfer switches for winter storms, hot tub circuits, garage and shop power, and service upgrades for homes that have outgrown their panel. KMB has permitted electrical work on record in Woodland Park.",
+  "note": UTIL,
+ },
+ "calhan-co": {
+  "where": "Calhan is on Highway 24 in eastern El Paso County, home of the El Paso County Fair.",
+  "work": "This is farm and ranch country, so the work is practical: power to shops, barns and outbuildings, well circuits, sub panels, service upgrades, and generators with transfer switches. KMB has permitted electrical work on record in Calhan.",
+  "note": UTIL,
+ },
+}
+
+TOWN_SERVICES = [
+    ("/panel-upgrades", "Service and panel upgrades"), ("/ev-chargers", "EV charger installation"),
+    ("/hot-tubs", "Hot tub and spa wiring"), ("/generators", "Generators and transfer switches"),
+    (None, "Remodels, additions and basement finishes"), (None, "Detached garages, shops and sub panels"),
+    (None, "Lighting, circuits and service calls"), (None, "Custom homes and new construction"),
+]
+
+def area_page(slug, name):
+    c = TOWN_COPY[slug]
+    path = f"/electrician-{slug}"
+    title = f"Electrician in {name}, CO | KMB Electric, Veteran Owned"
+    desc = f"Licensed, veteran owned electrician serving {name}, Colorado. Panel upgrades, EV chargers, hot tub wiring, generators and service calls, permitted and inspected. Free estimates, call or text {PHONE}."
+    faqs = [
+        (f"Does KMB Electric work in {name}?", f"Yes. KMB Electric is based in Colorado Springs and takes residential work and small scale commercial tenant finishes in {name}. Estimates are free and come from the owner."),
+        (f"Who pulls the permit for electrical work in {name}?", "We do. KMB pulls the electrical permit, schedules the inspection with the authority that covers your address, and you get the paperwork when it passes."),
+        ("Is KMB Electric licensed and insured?", "Yes. KMB Electric LLC is a licensed and insured Colorado electrical contractor, license #102799, and is veteran owned and operated."),
+    ]
+    ld = [
+        breadcrumb_ld(f"Electrician in {name}", path),
+        {"@context": "https://schema.org", "@type": "Service", "name": f"Electrician in {name}, CO", "serviceType": "Electrician",
+         "description": desc, "url": SITE + path, "provider": {"@id": SITE + "/#business"},
+         "areaServed": {"@type": "City", "name": name}},
+        faq_ld(faqs),
+    ]
+    def svc_item(href, label):
+        inner = f'<a href="{href}">{label}</a>' if href else label
+        return f'        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>{inner}</span></li>'
+    services = "\n".join(svc_item(h, l) for h, l in TOWN_SERVICES)
+    nearby = "\n".join(
+        f'        <a class="related-link" href="/electrician-{s}">{n} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>'
+        for s, n in TOWNS if s != slug)
+    body = f"""{header("")}
+<main id="top">
+
+<section class="page-hero">
+  <div class="container page-hero-inner">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Service Area</span><span>/</span><span aria-current="page">{name}</span></nav>
+    <p class="hero-label">Veteran owned. Licensed. Done right.</p>
+    <h1 class="page-h1">Electrician in <span class="accent">{name}, CO</span></h1>
+    <p class="page-sub">{c["where"]} KMB Electric is the licensed, veteran owned electrician from Colorado Springs that works here, with free written estimates and permitted, inspected work.</p>
+    <div class="hero-ctas is-in">
+      <a class="btn btn-primary" href="#contact">Get Your Free Estimate</a>
+      <a class="btn btn-outline" href="{TEL}"><i class="fa-solid fa-phone" aria-hidden="true"></i>Call or Text {PHONE}</a>
+    </div>
+    <p class="hero-trust"><span class="stars" aria-label="Five stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 Google Rating <span class="dot">&#183;</span> Licensed &amp; Insured <span class="dot">&#183;</span> Permitted &amp; Inspected <span class="dot">&#183;</span> Military Discounts</p>
+  </div>
+</section>
+
+<section class="svc-intro">
+  <div class="container svc-grid">
+    <div data-aos="fade-up">
+      <span class="section-label">Electrical Work in {name}</span>
+      <h2>What we do in {name}</h2>
+      <p class="svc-p">{c["work"]}</p>
+      <p class="svc-p">{c["note"]}</p>
+    </div>
+    <aside class="glance" data-aos="fade-up" data-aos-delay="100">
+      <h3>Services in {name}</h3>
+      <ul class="checklist">
+{services}
+      </ul>
+    </aside>
+  </div>
+</section>
+
+{REVIEW_SNIPPET}
+<section class="svc-faq" id="faq">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <span class="section-label">Questions</span>
+      <h2>Electrician in {name} FAQ</h2>
+    </div>
+    <div class="faq-list" data-aos="fade-up">
+{faq_html(faqs)}
+    </div>
+    <div class="related" data-aos="fade-up">
+      <span class="related-label">Also serving</span>
+      <div class="related-links">
+        <a class="related-link" href="/">Colorado Springs <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+{nearby}
+      </div>
+    </div>
+  </div>
+</section>
+
+{cta_banner(f"Need an Electrician in {name}?", "Call or text Kyle. Free estimates and straight answers.")}
+{contact_section("", "Get In Touch", "Four quick fields. We call or text back during business hours.")}
+</main>
+
+{FOOTER}"""
+    return head(title, desc, path, "assets/og.png", ld) + body
+
+# ---------------------------------------------------------------- careers (only when tools/hiring.json has roles)
+
+def careers_page():
+    roles = HIRING.get("roles") or []
+    path = "/careers"
+    intro = (HIRING.get("intro") or "").strip() or "KMB Electric is a veteran owned electrical contractor in Colorado Springs. We are hiring for the roles below."
+    apply_line = (HIRING.get("apply") or "").strip() or f'Text or call Kyle at <a href="{TEL}">{PHONE}</a> and tell him which role you are after.'
+    title = "Electrician Jobs in Colorado Springs | Now Hiring | KMB Electric"
+    desc = "KMB Electric, a veteran owned electrical contractor in Colorado Springs, is hiring: " + ", ".join(r["title"] for r in roles) + f". Call or text {PHONE}."
+    ld = [breadcrumb_ld("Careers", path)]
+    cards = []
+    for r in roles:
+        reqs = "".join(f"<li>{x}</li>" for x in r.get("requirements", []))
+        pay = f'<p><strong>Pay:</strong> {r["pay"]}</p>' if r.get("pay") else ""
+        cards.append(f"""      <article class="job" data-aos="fade-up">
+        <span class="job-type">{r.get("type", "Full time")}</span>
+        <h3>{r["title"]}</h3>
+        <p>{r.get("summary", "")}</p>
+        {pay}
+        <ul>{reqs}</ul>
+      </article>""")
+        if r.get("posted"):
+            text = " ".join([r.get("summary", "")] + ["Requirement: " + x + "." for x in r.get("requirements", [])]).strip()
+            ld.append({"@context": "https://schema.org", "@type": "JobPosting", "title": r["title"], "description": text or r["title"],
+                       "datePosted": r["posted"], "employmentType": "PART_TIME" if "part" in r.get("type", "").lower() else "FULL_TIME",
+                       "hiringOrganization": {"@type": "Organization", "name": "KMB Electric LLC", "sameAs": SITE + "/"},
+                       "jobLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Colorado Springs", "addressRegion": "CO", "postalCode": "80923", "addressCountry": "US"}}})
+    body = f"""{header("")}
+<main id="top">
+
+<section class="page-hero">
+  <div class="container page-hero-inner">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Careers</span></nav>
+    <p class="hero-label">Now hiring in Colorado Springs</p>
+    <h1 class="page-h1">Electrician Jobs at <span class="accent">KMB Electric</span></h1>
+    <p class="page-sub">{intro}</p>
+  </div>
+</section>
+
+<section class="svc-intro">
+  <div class="container">
+    <span class="section-label">Open Roles</span>
+    <h2>Who we are looking for</h2>
+    <div class="jobs">
+{chr(10).join(cards)}
+    </div>
+    <div class="job-apply" data-aos="fade-up">
+      <h3>How to apply</h3>
+      <p>{apply_line}</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+{FOOTER}"""
+    return head(title, desc, path, "assets/og.png", ld) + body
+
+def write_sitemap():
+    rows = [("/", "monthly", "1.0"), ("/panel-upgrades", "monthly", "0.9"), ("/ev-chargers", "monthly", "0.9"),
+            ("/hot-tubs", "monthly", "0.9"), ("/generators", "monthly", "0.9"), ("/projects", "weekly", "0.8")]
+    rows += [(f"/electrician-{slug}", "monthly", "0.7") for slug, _ in TOWNS]
+    if HIRING.get("roles"):
+        rows.append(("/careers", "weekly", "0.6"))
+    rows.append(("/privacy", "yearly", "0.2"))
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    xml += "".join(f"  <url><loc>{SITE}{'' if p == '/' else p}{'/' if p == '/' else ''}</loc><changefreq>{f}</changefreq><priority>{pr}</priority></url>\n" for p, f, pr in rows)
+    xml += "</urlset>\n"
+    open("sitemap.xml", "w").write(xml)
+    return len(rows)
+
 REVIEW_SNIPPET = """<section class="svc-review">
   <div class="container">
     <div class="svc-review-card" data-aos="fade-up">
@@ -502,8 +793,8 @@ def service_page(key):
 <section class="{hero_cls}"{hero_style}>
   <div class="container page-hero-inner">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/#services">Services</a><span>/</span><span aria-current="page">{s["label"]}</span></nav>
-    <p class="hero-label">{s["label"]} in Colorado Springs</p>
-    <h1 class="page-h1">{s["h1"]}</h1>
+    <p class="hero-label">{s["tagline"]}</p>
+    <h1 class="page-h1">{s["h1_kw"]}</h1>
     <p class="page-sub">{s["sub"]}</p>
     <div class="hero-ctas is-in">
       <a class="btn btn-primary" href="#contact">Get Your Free Estimate</a>
@@ -538,6 +829,17 @@ def service_page(key):
     <ol class="steps">
 {steps}
     </ol>
+  </div>
+</section>
+
+<section class="svc-areas">
+  <div class="container" data-aos="fade-up">
+    <span class="section-label">Service Area</span>
+    <h2>{s["area_h2"]}</h2>
+    <p class="svc-p">KMB Electric is based in Colorado Springs (80923) and takes {s["area_noun"]} across the Pikes Peak region. Pick your town for local details, or call or text <a href="{TEL}">{PHONE}</a>.</p>
+    <div class="related-links">
+      {TOWN_CHIPS.replace('<a href', '<a class="related-link" href')}
+    </div>
   </div>
 </section>
 
@@ -732,6 +1034,14 @@ def main():
     for key in SERVICES:
         out[key + ".html"] = service_page(key)
     out["projects.html"] = projects_page()
+    for slug, town in TOWNS:
+        out[f"electrician-{slug}.html"] = area_page(slug, town)
+    if HIRING.get("roles"):
+        out["careers.html"] = careers_page()
+    elif os.path.exists("careers.html"):
+        os.remove("careers.html")
+        print("removed careers.html (no open roles)")
+    print("sitemap urls:", write_sitemap())
     for name, html in out.items():
         assert not re.search("[–—]", html), f"dash in {name}"
         open(name, "w").write(html)
