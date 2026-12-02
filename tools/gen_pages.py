@@ -78,8 +78,6 @@ FOOTER = f"""<footer class="footer">
         <p class="f-tag">Licensed and insured electrical contractor serving Colorado Springs and the Front Range. Residential, small scale commercial, and everything in between.</p>
         <div class="f-social">
           <a href="https://www.google.com/maps/search/KMB+Electric+LLC+Colorado+Springs+CO" target="_blank" rel="noopener" aria-label="KMB Electric on Google"><i class="fa-brands fa-google"></i></a>
-          <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="KMB Electric on Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="KMB Electric on Instagram"><i class="fa-brands fa-instagram"></i></a>
         </div>
       </div>
       <div>
@@ -491,7 +489,7 @@ def service_page(key):
     hero_style = ""
     hero_cls = "page-hero"
     if s["image"]:
-        hero_style = f' style="--hero-img:url(\'/{s["image"]}\');--hero-pos:{s["image_pos"]}"'
+        hero_style = f' style="--hero-img:url(\'/{s["image"][:-4]}-1200.webp\');--hero-pos:{s["image_pos"]}"'
         hero_cls += " has-photo"
     glance = "\n".join(f'        <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>{g}</span></li>' for g in s["glance"])
     steps = "\n".join(
@@ -591,7 +589,7 @@ def projects_page():
     }]
     figs = "\n".join(
         f"""      <figure class="g-item" data-aos="fade-up" data-aos-delay="{(i%3)*70}">
-        <a href="/{src}" data-caption="{cap}" data-alt="{alt}"><img src="/{src}" alt="{alt}" loading="lazy" decoding="async"></a>
+        <a href="/{src}" data-caption="{cap}" data-alt="{alt}"><img src="/{src[:-4]}-800.webp" alt="{alt}" loading="lazy" decoding="async"></a>
         <figcaption>{cap}</figcaption>
       </figure>""" for i, (src, cap, alt) in enumerate(PHOTOS))
     body = f"""{header("projects")}
