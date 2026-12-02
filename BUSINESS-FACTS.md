@@ -65,6 +65,7 @@ Angi about text: "We can take on a wide range of residential and commercial elec
 
 ## Other
 - Hiring: KMB has posted Electrician job listings (Glassdoor, WayUp)
+- Facebook page: https://www.facebook.com/share/18wrHiXyx1/?mibextid=wwXIfr (real KMB page, link provided by Melissa 2026-12-02; linked from the footer on every page). No Instagram link provided.
 - Social links on the old site were GoDaddy placeholders (facebook.com/page, instagram.com/page), no real accounts found
 
 ## Sources
