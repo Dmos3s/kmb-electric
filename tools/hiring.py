@@ -46,7 +46,7 @@ ANCHOR = re.compile(r'(          <li><a href="/projects">Projects</a></li>\n)(  
 
 if roles:
     html = gen_pages.careers_page()
-    assert not re.search("[–—]", html), "dash in careers page"
+    assert not re.search("[\u2013\u2014]", html), "dash in careers page"
     open("careers.html", "w").write(html)
     print("wrote careers.html with", len(roles), "role(s)")
 elif os.path.exists("careers.html"):
