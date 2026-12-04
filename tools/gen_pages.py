@@ -880,6 +880,7 @@ PHOTOS = [
     ("assets/work-panel-conduit.jpg", "Electrical panel and conduit work", "Open breaker panel with metal conduit runs in an unfinished mechanical room"),
     ("assets/work-boom-lift.jpg", "Elevated exterior electrical work", "Two KMB crew members in hard hats and safety vests working from a boom lift in a residential development"),
     ("assets/work-service-fleet.jpg", "The KMB service fleet on site", "Three KMB service vans parked in front of a red barn workshop at a rural job site"),
+    ("assets/work-high-end-lighting.jpg", "High-end lighting installation", "Large decorative gold chandelier installed in a high-ceiling entryway above arched windows and a wood front door"),
 ]
 
 def projects_page():
