@@ -883,6 +883,7 @@ PHOTOS = [
     ("assets/work-high-end-lighting.jpg", "High-end lighting installation", "Large decorative gold chandelier installed in a high-ceiling entryway above arched windows and a wood front door"),
     ("assets/work-pole-barn.jpg", "Electrical for a new pole barn", "Newly built wood and metal pole barn in a snowy wooded setting, wired by KMB Electric"),
     ("assets/work-pole-barn-electrical.jpg", "Pole barn panel, conduit and lighting", "Pole barn interior under construction with electrical conduit runs, a breaker panel, lighting, outlets and a chandelier"),
+    ("assets/work-vegas-bar-lighting.jpg", "Vegas style bar lighting", "Multicolor accent lighting installed around a residential bar display with illuminated floating shelves of bottles"),
 ]
 
 def projects_page():
