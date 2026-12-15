@@ -881,6 +881,8 @@ PHOTOS = [
     ("assets/work-boom-lift.jpg", "Elevated exterior electrical work", "Two KMB crew members in hard hats and safety vests working from a boom lift in a residential development"),
     ("assets/work-service-fleet.jpg", "The KMB service fleet on site", "Three KMB service vans parked in front of a red barn workshop at a rural job site"),
     ("assets/work-high-end-lighting.jpg", "High-end lighting installation", "Large decorative gold chandelier installed in a high-ceiling entryway above arched windows and a wood front door"),
+    ("assets/work-pole-barn.jpg", "Electrical for a new pole barn", "Newly built wood and metal pole barn in a snowy wooded setting, wired by KMB Electric"),
+    ("assets/work-pole-barn-electrical.jpg", "Pole barn panel, conduit and lighting", "Pole barn interior under construction with electrical conduit runs, a breaker panel, lighting, outlets and a chandelier"),
 ]
 
 def projects_page():
