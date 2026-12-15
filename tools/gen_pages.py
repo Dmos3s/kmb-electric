@@ -886,6 +886,7 @@ PHOTOS = [
     ("assets/work-vegas-bar-lighting.jpg", "Vegas style bar lighting", "Multicolor accent lighting installed around a residential bar display with illuminated floating shelves of bottles"),
     ("assets/work-heated-driveway-controls.jpg", "Heated driveways and concrete", "Exterior electrical control panels and conduit for a heated driveway and concrete system on a wood-sided building"),
     ("assets/work-specialty-kitchen-lighting.jpg", "Specialty lighting", "White residential kitchen with illuminated upper display cabinets, under-cabinet lighting, toe-kick lighting and recessed ceiling lights"),
+    ("assets/work-specialty-kitchen-lighting-2.jpg", "Specialty lighting", "Residential kitchen with recessed ceiling lights, illuminated glass display cabinets, under-cabinet lighting and under-island toe-kick accent lighting"),
 ]
 
 def projects_page():
