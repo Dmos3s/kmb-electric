@@ -884,6 +884,7 @@ PHOTOS = [
     ("assets/work-pole-barn.jpg", "Electrical for a new pole barn", "Newly built wood and metal pole barn in a snowy wooded setting, wired by KMB Electric"),
     ("assets/work-pole-barn-electrical.jpg", "Pole barn panel, conduit and lighting", "Pole barn interior under construction with electrical conduit runs, a breaker panel, lighting, outlets and a chandelier"),
     ("assets/work-vegas-bar-lighting.jpg", "Vegas style bar lighting", "Multicolor accent lighting installed around a residential bar display with illuminated floating shelves of bottles"),
+    ("assets/work-heated-driveway-controls.jpg", "Heated driveways and concrete", "Exterior electrical control panels and conduit for a heated driveway and concrete system on a wood-sided building"),
 ]
 
 def projects_page():
