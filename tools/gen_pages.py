@@ -888,6 +888,7 @@ PHOTOS = [
     ("assets/work-specialty-kitchen-lighting.jpg", "Specialty lighting", "White residential kitchen with illuminated upper display cabinets, under-cabinet lighting, toe-kick lighting and recessed ceiling lights"),
     ("assets/work-specialty-kitchen-lighting-2.jpg", "Specialty lighting", "Residential kitchen with recessed ceiling lights, illuminated glass display cabinets, under-cabinet lighting and under-island toe-kick accent lighting"),
     ("assets/work-quality-workmanship-panel.jpg", "Quality workmanship", "Open electrical panel interior with labeled conductors and neatly routed, tied-off wiring"),
+    ("assets/work-generac-whole-home-ats.jpg", "Generac whole home ATS", "Open Generac automatic transfer switch and electrical equipment mounted on the exterior of a home"),
 ]
 
 def projects_page():
