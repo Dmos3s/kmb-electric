@@ -256,6 +256,9 @@ ul{margin:0;padding:0;list-style:none}
 .f-social{display:flex;gap:14px;margin-top:20px}
 .f-social a{width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;font-size:18px;color:var(--white);transition:color .25s,border-color .25s,transform .25s}
 .f-social a:hover{color:var(--gold);border-color:var(--gold);transform:translateY(-2px)}
+.f-bbb{margin-top:18px}
+.f-bbb a{display:inline-block;background:#fff;padding:8px 10px;border-radius:10px}
+.f-bbb img{display:block;max-width:100%;height:auto}
 .footer h4{font-family:var(--body);font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin-bottom:18px;font-weight:700}
 .footer ul li{margin-bottom:10px}
 .footer ul a{font-size:14px;color:rgba(255,255,255,.75);transition:color .2s;display:inline-flex;align-items:center;gap:10px}

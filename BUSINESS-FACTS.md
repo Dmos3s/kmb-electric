@@ -42,6 +42,7 @@ Gathered 2026-09-13 while building the demo site. Everything in the site's copy 
 - Colorado State Electrical Contractor license #102799 (Division of Professions and Occupations, active through 10-01-2026 per BuildZoom)
 - Town of Castle Rock contractor license CR26-0392, active, issued 05-04-2026
 - BuildZoom score 112, top 3 percent of 55,949 licensed Colorado contractors, quality 97th percentile
+- BBB accredited, A+ rating, accredited 12-16-2026 (confirmed by Melissa 2026-12-22; official BBB Dynamic Seal in the site footer links to the BBB profile, business ID 1000039348)
 - Permit history (BuildZoom): 6 projects in 2023, 63 in 2024, 49 in 2025, 118 permitted projects over 3 years, 113 electrical, 54 home additions, 4 new constructions
 - Permit cities: Colorado Springs, Monument, Woodland Park, Calhan, Denver, Castle Rock
 - Service-area note: Castle Rock is historical permit/license territory, but KMB does not take routine service calls there (confirmed by Kyle 2026-09-25).
