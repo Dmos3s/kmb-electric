@@ -104,6 +104,9 @@ ul{margin:0;padding:0;list-style:none}
 .hero-trust{font-size:13px;color:rgba(255,255,255,.65);display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;align-items:center}
 .hero-trust .stars{color:var(--gold);letter-spacing:2px;font-size:14px}
 .hero-trust .dot{opacity:.5}
+.hero-bbb{margin-top:22px;text-align:center}
+.hero-bbb a{display:inline-block;background:#fff;padding:8px 10px;border-radius:10px}
+.hero-bbb img{display:block;max-width:100%;height:auto}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .hero-scroll{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:2;color:rgba(255,255,255,.5);font-size:11px;letter-spacing:.2em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px}
 .hero-scroll span{width:1px;height:38px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollHint 2s ease-in-out infinite}
@@ -120,7 +123,7 @@ ul{margin:0;padding:0;list-style:none}
 
 /* Trust bar */
 .trust{background:var(--cream);padding:80px 0}
-.trust-grid{display:grid;grid-template-columns:repeat(5,1fr)}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr)}
 .stat{text-align:center;padding:12px 16px;position:relative}
 .stat + .stat::before{content:'';position:absolute;left:0;top:12%;height:76%;width:1px;background:var(--line)}
 .stat i{font-size:28px;color:var(--gold);margin-bottom:12px;display:block}
@@ -280,7 +283,7 @@ ul{margin:0;padding:0;list-style:none}
   .hero-headline{font-size:60px}
   .services-grid{grid-template-columns:1.3fr 1fr}
   .service-card.featured{grid-row:span 3}
-  .trust-grid{grid-template-columns:repeat(3,1fr)}
+  .trust-grid{grid-template-columns:1fr 1fr}
   .stat + .stat::before{display:none}
 }
 @media(max-width:900px){
@@ -307,7 +310,6 @@ ul{margin:0;padding:0;list-style:none}
   .services,.why,.testimonials{padding:80px 0}
   .trust{padding:60px 0}
   .trust-grid{grid-template-columns:1fr 1fr;gap:20px 0}
-  .stat:last-child{grid-column:1 / -1}
   .stat-num{font-size:44px}
   .cta-phone{font-size:34px}
   .form-card{padding:26px 20px}

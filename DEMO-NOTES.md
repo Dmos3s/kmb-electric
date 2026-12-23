@@ -76,7 +76,7 @@ Pitched upgrade, not built: a dedicated KMB Telnyx number relayed through Hermes
 - Use the dark version.
 - Present commercial work only as small scale commercial tenant finishes.
 - Do not advertise commercial EV charging or routine service calls in Castle Rock.
-- Avoid time-sensitive promises and exact permit counts (trust bar now says 100+, refresh from BuildZoom if Kyle wants the exact number) in marketing copy.
+- Avoid time-sensitive promises and exact permit counts in marketing copy. The trust bar's permitted-jobs count (100+) was removed on 2026-12-22 at Kyle's request; no job count goes on the site unless Kyle gives the number himself.
 - Hours Mon to Fri only. ZIP 80923. Kyle wants the KMB business texting number, alerts to Melissa too, and asked what happens on calls to it.
 
 ## Layout gate for the runner (2026-10-14)
